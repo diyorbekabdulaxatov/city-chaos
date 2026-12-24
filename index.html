@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shahar Xaosi</title>
+<meta name="claude:search" content="Shahar Xaosi is a 3D open-world action game in the browser: walk around an island city, take cars, drive through traffic, shoot and blow things up. It has a procedural city with beaches and ramps, AI traffic and pedestrians, ragdoll physics, and three missions: a rampage, a street race and a stunt jump challenge. A sandbox city chaos game." />
+<link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+<div id="app"></div>
+
+<div id="hud" class="hidden">
+  <div id="hud-top-left">
+    <div id="hud-money">$0</div>
+    <div id="hud-stats"></div>
+  </div>
+  <div id="hud-top-right">
+    <div class="hp-wrap"><div id="hud-hp-bar"></div></div>
+    <div id="hud-weapon">Pistolet</div>
+  </div>
+  <canvas id="minimap" width="220" height="220"></canvas>
+  <div id="hud-speed" class="hidden"><span id="hud-speed-val">0</span><small>km/soat</small><div id="hud-car-hp"><div id="hud-car-hp-bar"></div></div></div>
+  <div id="hud-event" class="hidden">
+    <div id="hud-event-title"></div>
+    <div id="hud-event-obj"></div>
+    <div id="hud-event-timer"></div>
+  </div>
+  <div id="hud-hint"></div>
+  <div id="hud-center"></div>
+  <div id="crosshair"></div>
+  <div id="hud-help">WASD - yurish · Sichqoncha - qarash · LMB - otish · 1/2/3 - qurol · F - mashina · Shift - yugurish · Space - sakrash/qo'l tormozi · R - mashinani tiklash · H - signal · G - grafika · Esc - pauza</div>
+</div>
+
+<div id="start-screen">
+  <div class="start-box">
+    <h1>SHAHAR <span>XAOSI</span></h1>
+    <p class="sub">Ochiq shahar · mashinalar · tartibsizlik</p>
+    <div id="loading">Yuklanmoqda...</div>
+    <button id="start-btn" class="hidden">BOSHLASH</button>
+    <div class="controls">
+      <div><b>WASD</b> yurish / haydash</div>
+      <div><b>Sichqoncha</b> qarash, <b>LMB</b> otish</div>
+      <div><b>1 / 2 / 3</b> pistolet / avtomat / raketa</div>
+      <div><b>F</b> mashinaga o'tirish / tushish</div>
+      <div><b>Shift</b> yugurish, <b>Space</b> sakrash / qo'l tormozi</div>
+      <div><b>R</b> ag'darilgan mashinani tiklash, <b>H</b> signal</div>
+      <div>Xaritadagi <b style="color:#ffd84a">sariq</b> nurlar - topshiriqlar</div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
