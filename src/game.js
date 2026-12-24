@@ -116,7 +116,7 @@ export class Game {
     this.frameMs = 16;
     this.perfT = 0;
     this.setQuality(2);
-    this.impactCd = new Map();
+    this.impactCd = new WeakMap(); // weak: must not keep despawned cars alive
   }
 
   // 2 = high, 1 = medium, 0 = low
@@ -168,6 +168,7 @@ export class Game {
 
   pause(p) {
     this.paused = p;
+    this.audio.setPaused(p);
     document.getElementById('start-screen').classList.toggle('hidden', !p);
     const btn = document.getElementById('start-btn');
     btn.textContent = this.started ? 'DAVOM ETISH' : 'BOSHLASH';
@@ -176,7 +177,6 @@ export class Game {
 
   start() {
     this.audio.init();
-    this.audio.ctx?.resume();
     this.input.lock();
     this.started = true;
     this.hud.show();

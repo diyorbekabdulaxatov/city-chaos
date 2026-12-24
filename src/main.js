@@ -1,5 +1,6 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 import { Game } from './game.js';
+import { loadSave, writeSave } from './save.js';
 
 async function boot(saved = {}) {
   await RAPIER.init();
@@ -7,7 +8,21 @@ async function boot(saved = {}) {
   window.__game = game;
   game.player.money = saved.money || 0;
   game.stats.cars = saved.cars || 0;
-  window.claude?.hot?.snapshot?.(() => ({ money: game.player.money, cars: game.stats.cars }));
+  if (saved.quality !== undefined) {
+    game.manualQuality = true;
+    game.setQuality(saved.quality);
+  }
+  const state = () => ({
+    money: game.player.money,
+    cars: game.stats.cars,
+    // only a level the player picked: automatic drops are measured again next time
+    quality: game.manualQuality ? game.quality : undefined,
+  });
+  window.claude?.hot?.snapshot?.(state);
+  const save = () => writeSave(state());
+  setInterval(save, 5000);
+  window.addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
   game.loop();
   document.getElementById('loading').classList.add('hidden');
   const btn = document.getElementById('start-btn');
@@ -16,7 +31,7 @@ async function boot(saved = {}) {
 }
 
 function start(data) {
-  boot(data || {}).catch((e) => {
+  boot({ ...loadSave(), ...data }).catch((e) => {
     console.error(e);
     document.getElementById('loading').textContent = 'Xatolik: ' + e.message;
   });

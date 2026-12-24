@@ -22,6 +22,12 @@ export class Audio {
     this.initEngine();
   }
 
+  // Freezes every sound, including the looping engine and tyre noise.
+  setPaused(p) {
+    if (!this.ctx) return;
+    (p ? this.ctx.suspend() : this.ctx.resume()).catch(() => {});
+  }
+
   vol(pos, range = 120) {
     if (!pos) return 1;
     const dx = pos.x - this.listener.x, dy = pos.y - this.listener.y, dz = pos.z - this.listener.z;

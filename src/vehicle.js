@@ -301,6 +301,7 @@ export class Vehicle {
     game.scene.remove(this.mesh);
     game.scene.remove(this.blob);
     this.paint.dispose();
+    this.blob.material.dispose();
     this.removed = true;
   }
 }

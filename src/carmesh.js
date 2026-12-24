@@ -133,6 +133,16 @@ function geos(T) {
   return out;
 }
 
+// Small parts are shared between cars: traffic spawns and despawns all the time,
+// so per-car geometries would pile up on the GPU. Never modify or dispose them.
+const partCache = new Map();
+function shared(key, make) {
+  if (!partCache.has(key)) partCache.set(key, make());
+  return partCache.get(key);
+}
+const boxGeo = (w, h, d) => shared(`box ${w} ${h} ${d}`, () => new THREE.BoxGeometry(w, h, d));
+const cylGeo = (r, len, seg) => shared(`cyl ${r} ${len} ${seg}`, () => new THREE.CylinderGeometry(r, r, len, seg).rotateZ(Math.PI / 2));
+
 export function buildCarMesh(T, paint) {
   const g = new THREE.Group();
   const parts = [];
@@ -151,32 +161,32 @@ export function buildCarMesh(T, paint) {
   for (const gl of G.glass) add(gl, glassMat, 0, 0, 0, false);
   const { bw, bh, bl } = T;
   // bumpers, grille, mirrors, lights
-  add(new THREE.BoxGeometry(bw * 2 - 0.06, 0.16, 0.14), darkMat, 0, -bh + 0.12, bl - 0.02);
-  add(new THREE.BoxGeometry(bw * 2 - 0.06, 0.16, 0.14), darkMat, 0, -bh + 0.12, -bl + 0.02);
-  add(new THREE.BoxGeometry(bw * 0.9, 0.12, 0.04), chromeMat, 0, bh * 0.05, bl + 0.005, false);
+  add(boxGeo(bw * 2 - 0.06, 0.16, 0.14), darkMat, 0, -bh + 0.12, bl - 0.02);
+  add(boxGeo(bw * 2 - 0.06, 0.16, 0.14), darkMat, 0, -bh + 0.12, -bl + 0.02);
+  add(boxGeo(bw * 0.9, 0.12, 0.04), chromeMat, 0, bh * 0.05, bl + 0.005, false);
   const heads = [
-    add(new THREE.BoxGeometry(0.34, 0.1, 0.06), headMat, bw - 0.3, bh * 0.25, bl - 0.02, false),
-    add(new THREE.BoxGeometry(0.34, 0.1, 0.06), headMat, -bw + 0.3, bh * 0.25, bl - 0.02, false),
-    add(new THREE.BoxGeometry(0.36, 0.1, 0.06), tailMat, bw - 0.28, bh * 0.3, -bl + 0.02, false),
-    add(new THREE.BoxGeometry(0.36, 0.1, 0.06), tailMat, -bw + 0.28, bh * 0.3, -bl + 0.02, false),
+    add(boxGeo(0.34, 0.1, 0.06), headMat, bw - 0.3, bh * 0.25, bl - 0.02, false),
+    add(boxGeo(0.34, 0.1, 0.06), headMat, -bw + 0.3, bh * 0.25, bl - 0.02, false),
+    add(boxGeo(0.36, 0.1, 0.06), tailMat, bw - 0.28, bh * 0.3, -bl + 0.02, false),
+    add(boxGeo(0.36, 0.1, 0.06), tailMat, -bw + 0.28, bh * 0.3, -bl + 0.02, false),
   ];
   if (T.cab) {
     const [cw, , cl, co] = T.cab;
-    add(new THREE.BoxGeometry(0.18, 0.1, 0.12), paint, cw + 0.12, bh + 0.12, co + cl - 0.05, false);
-    add(new THREE.BoxGeometry(0.18, 0.1, 0.12), paint, -cw - 0.12, bh + 0.12, co + cl - 0.05, false);
-    if (T.sign) add(new THREE.BoxGeometry(0.55, 0.16, 0.24), signMat, 0, bh + T.cab[1] * 2 + 0.06, co - 0.1);
+    add(boxGeo(0.18, 0.1, 0.12), paint, cw + 0.12, bh + 0.12, co + cl - 0.05, false);
+    add(boxGeo(0.18, 0.1, 0.12), paint, -cw - 0.12, bh + 0.12, co + cl - 0.05, false);
+    if (T.sign) add(boxGeo(0.55, 0.16, 0.24), signMat, 0, bh + T.cab[1] * 2 + 0.06, co - 0.1);
   }
   return { group: g, parts, heads };
 }
 
 export function buildWheel(r) {
   const spin = new THREE.Group();
-  const tire = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.27, 20).rotateZ(Math.PI / 2), tireMat);
+  const tire = new THREE.Mesh(cylGeo(r, 0.27, 20), tireMat);
   tire.castShadow = true;
-  const rim = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.64, r * 0.64, 0.285, 14).rotateZ(Math.PI / 2), rimMat);
+  const rim = new THREE.Mesh(cylGeo(r * 0.64, 0.285, 14), rimMat);
   spin.add(tire, rim);
   for (let k = 0; k < 5; k++) {
-    const sp = new THREE.Mesh(new THREE.BoxGeometry(0.295, r * 1.15, 0.06), darkMat);
+    const sp = new THREE.Mesh(boxGeo(0.295, r * 1.15, 0.06), darkMat);
     sp.rotation.x = (k / 5) * Math.PI;
     spin.add(sp);
   }

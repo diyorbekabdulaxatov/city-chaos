@@ -13,9 +13,9 @@ Ishlar muhimlik tartibida yozilgan: avval xatolar, keyin o'yinni qiziqarli qilad
 
 ## 1. Xatolar va barqarorlik
 
-- [ ] **Pauzada motor ovozi o'chmaydi.** `Game.pause()` ovozga tegmaydi, mashinada pauza qilinsa motor guvillab turadi. Pauzada `audio.ctx.suspend()`, davom etganda `resume()` chaqirish kerak.
-- [ ] **Pul va statistika saqlanmaydi.** Oddiy brauzerda sahifa yangilansa hammasi noldan boshlanadi. `localStorage`ga pul, vayron qilingan mashinalar soni va grafika sifatini yozish kerak (`main.js`).
-- [ ] **Xotira sizishi.** `Vehicle.dispose()` mashina g'ildiragi, chiroqlari va bamperi geometriyasini hamda soya materialini bo'shatmaydi. Mashinalar doim yaratilib-o'chirilib turgani uchun uzoq o'yinda xotira o'sadi. Geometriyalarni `carmesh.js`da turi bo'yicha keshlash kerak.
+- [x] **Pauzada motor ovozi o'chmaydi.** `Game.pause()` ovozga tegmaydi, mashinada pauza qilinsa motor guvillab turadi. Pauzada `audio.ctx.suspend()`, davom etganda `resume()` chaqirish kerak.
+- [x] **Pul va statistika saqlanmaydi.** Oddiy brauzerda sahifa yangilansa hammasi noldan boshlanadi. `localStorage`ga pul, vayron qilingan mashinalar soni va grafika sifatini yozish kerak (`main.js`).
+- [x] **Xotira sizishi.** `Vehicle.dispose()` mashina g'ildiragi, chiroqlari va bamperi geometriyasini hamda soya materialini bo'shatmaydi. Mashinalar doim yaratilib-o'chirilib turgani uchun uzoq o'yinda xotira o'sadi. Geometriyalarni `carmesh.js`da turi bo'yicha keshlash kerak.
 - [ ] **FPS o'lchovi.** Haqiqiy kompyuterda uchala sifat darajasida FPS o'lchanmagan. Ekranda FPS ko'rsatkichi (masalan, F3) qo'shib, maqsadni belgilash: O'rta sifatda 60 FPS.
 - [ ] **Render yukini kamaytirish.** Har bir mashina 30 dan ortiq alohida meshdan iborat. Bir xil materialli qismlarni birlashtirish kerak.
 - [ ] Rampage'dagi raketa va avtomat o'qlari tugasa, ularni topshiriqdan tashqarida to'ldirib bo'lmaydi (2-bo'limdagi o'q-dori qutilari buni hal qiladi).
