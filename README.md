@@ -33,6 +33,7 @@ npm run build
 | R | ag'darilgan mashinani tiklash |
 | H | signal |
 | G | grafika sifati |
+| P yoki F3 | FPS ko'rsatkichi |
 | Esc | pauza |
 
 ## Topshiriqlar

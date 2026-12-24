@@ -14,6 +14,7 @@ import { Peds } from './peds.js';
 import { Weapons } from './weapons.js';
 import { Hud } from './hud.js';
 import { Events } from './events.js';
+import { Perf, QUALITY } from './perf.js';
 import { GROUPS } from './physics.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -90,6 +91,7 @@ export class Game {
     this.traffic = new Traffic(this);
     this.peds = new Peds(this);
     this.hud = new Hud(this);
+    this.perf = new Perf(this);
     this.events = new Events(this);
 
     // parked cars
@@ -122,6 +124,7 @@ export class Game {
   // 2 = high, 1 = medium, 0 = low
   setQuality(q) {
     this.quality = q;
+    this.perf.stats.reset(); // measure each level on its own
     const Q = [
       { shadow: 1024, area: 70, samples: 0, bloom: false, pr: 1 },
       { shadow: 2048, area: 85, samples: 2, bloom: true, pr: 1.25 },
@@ -185,6 +188,8 @@ export class Game {
 
   loop() {
     requestAnimationFrame(() => this.loop());
+    this.perf.begin();
+    if (this.input.hit('F3') || this.input.hit('KeyP')) this.perf.toggle();
     const dt = Math.min(this.clock.getDelta(), 0.05);
     if (!this.paused) {
       this.time += dt;
@@ -206,6 +211,7 @@ export class Game {
       this.env.update(dt, { x: 0, z: 0 });
     }
     this.composer.render(dt);
+    this.perf.end();
     this.input.endFrame();
   }
 
@@ -353,12 +359,12 @@ export class Game {
     if (this.perfT > 4 && this.frameMs > 24 && this.quality > 0 && !this.manualQuality) {
       this.setQuality(this.quality - 1);
       this.perfT = 0;
-      this.hud.center('', `Grafika sifati: ${['Past', "O'rta", 'Yuqori'][this.quality]}`, 1.5);
+      this.hud.center('', `Grafika sifati: ${QUALITY[this.quality]}`, 1.5);
     }
     if (this.input.hit('KeyG')) {
       this.manualQuality = true;
       this.setQuality((this.quality + 2) % 3);
-      this.hud.center('', `Grafika sifati: ${['Past', "O'rta", 'Yuqori'][this.quality]} (G)`, 1.5);
+      this.hud.center('', `Grafika sifati: ${QUALITY[this.quality]} (G)`, 1.5);
     }
     this.player.update(dt);
     this.weapons.update(dt);

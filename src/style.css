@@ -40,6 +40,8 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d1117; f
 
 #hud-help { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); font-size: 12px; opacity: .55; text-shadow: 0 1px 2px #000; white-space: nowrap; }
 
+#perf { position: fixed; top: 92px; left: 22px; z-index: 11; pointer-events: none; padding: 8px 12px; border-radius: 6px; background: rgba(0,0,0,.6); font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre; }
+
 #start-screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, rgba(20,30,50,.55), rgba(5,8,14,.92)); z-index: 10; }
 .start-box { text-align: center; max-width: 560px; padding: 20px; }
 .start-box h1 { font-size: 76px; font-weight: 900; letter-spacing: 4px; line-height: 1; text-shadow: 0 6px 0 #000; }
